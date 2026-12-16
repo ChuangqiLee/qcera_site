@@ -272,7 +272,7 @@
       strip.addEventListener('pointermove', function (e) {
         if (e.pointerType !== 'mouse') return;
         var row = e.target.closest('.pf-row');
-        if (!row) { peek.classList.remove('is-on'); return; }
+        if (!row || !row.getAttribute('data-img')) { peek.classList.remove('is-on'); return; }
         var src = ROOT + row.getAttribute('data-img');
         if (peekImg.getAttribute('src') !== src) peekImg.setAttribute('src', src);
         peek.style.left = (e.clientX + 170) + 'px';
@@ -310,6 +310,19 @@
      Page: platforms
      ------------------------------------------------------------------ */
   // Scientific figures keep their own proportions so legends are never cropped.
+  /* line icons for platforms shown without a photo */
+  var PF_ICONS = {
+    omics: '<svg viewBox="0 0 240 120" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">' +
+      '<path d="M20 30c25 0 25 60 50 60s25-60 50-60 25 60 50 60 25-60 50-60"/>' +
+      '<path d="M20 90c25 0 25-60 50-60s25 60 50 60 25-60 50-60 25 60 50 60" opacity=".55"/>' +
+      '<path d="M33 42v36M58 34v52M83 34v52M108 42v36M133 42v36M158 34v52M183 34v52M208 42v36" opacity=".3"/>' +
+      '<g fill="currentColor" stroke="none"><circle cx="20" cy="30" r="3"/><circle cx="70" cy="90" r="3"/><circle cx="120" cy="30" r="3"/><circle cx="170" cy="90" r="3"/><circle cx="220" cy="30" r="3"/></g></svg>',
+    materials: '<svg viewBox="0 0 240 120" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">' +
+      '<circle cx="78" cy="60" r="30"/><circle cx="78" cy="60" r="18" opacity=".55"/><circle cx="78" cy="60" r="5" fill="currentColor" stroke="none"/>' +
+      '<path d="M78 30v-10M78 100v-10M48 60H38M118 60h-10M57 39l-7-7M99 81l7 7M57 81l-7 7M99 39l7-7" opacity=".45"/>' +
+      '<path d="M140 88c10-18 20-18 30 0s20 18 30 0" opacity=".55"/><path d="M140 70c10-18 20-18 30 0s20 18 30 0"/><path d="M140 52c10-18 20-18 30 0s20 18 30 0" opacity=".55"/>' +
+      '<g fill="currentColor" stroke="none"><circle cx="150" cy="34" r="3"/><circle cx="196" cy="98" r="3"/><circle cx="210" cy="40" r="2"/></g></svg>'
+  };
   function figRatio(p) {
     var m = p.fig && /_(\d+)x(\d+)\./.exec(p.img);
     return m ? ' style="aspect-ratio:' + m[1] + '/' + m[2] + '"' : '';
@@ -331,11 +344,15 @@
         '<h2>' + t(p.zh.name, p.en.name) + '</h2>' +
         '<p class="sub">' + esc(p.zh.subtitle) + '</p>' +
         t(p.zh.desc, p.en.desc, 'p', 'desc') +
-        '<div class="photo pf-hero-img reveal' + (p.fig ? ' is-figure' : '') + '"' + figRatio(p) + '><img src="' + ROOT + esc(p.img) + '" alt="' + esc(p.zh.name) + '" data-en-alt="' + esc(p.en.name) + '" loading="' + (i ? 'lazy' : 'eager') + '" decoding="async"><div class="hud"><i></i><i></i><i></i><i></i></div></div>' +
-        '<div class="pf-grid">' +
+        (p.img
+          ? '<div class="photo pf-hero-img reveal' + (p.fig ? ' is-figure' : '') + '"' + figRatio(p) + '><img src="' + ROOT + esc(p.img) + '" alt="' + esc(p.zh.name) + '" data-en-alt="' + esc(p.en.name) + '" loading="' + (i ? 'lazy' : 'eager') + '" decoding="async"><div class="hud"><i></i><i></i><i></i><i></i></div></div>'
+          : '<div class="card pf-hero-img pf-hero-icon reveal" aria-hidden="true">' + (PF_ICONS[p.icon] || '') + '<div class="hud"><i></i><i></i><i></i><i></i></div></div>') +
+        '<div class="pf-grid' + (p.gallery.length ? '' : ' single') + '">' +
         '<div class="card pf-tags reveal"><h3>' + t('技术模块 · ' + p.zh.tags.length, 'Modules · ' + p.en.tags.length) + '</h3><ol>' + tags + '</ol></div>' +
-        '<div class="card pf-gallery reveal"><h3>' + t('平台影像', 'Platform imagery') + '</h3><div class="pf-thumbs">' + thumbs + '</div>' +
-        t('图片来自公司宣传册，点击可查看大图。', 'Images from the company brochure. Click to enlarge.', 'p') + '</div>' +
+        (p.gallery.length
+          ? '<div class="card pf-gallery reveal"><h3>' + t('平台影像', 'Platform imagery') + '</h3><div class="pf-thumbs">' + thumbs + '</div>' +
+            t('图片来自公司宣传册，点击可查看大图。', 'Images from the company brochure. Click to enlarge.', 'p') + '</div>'
+          : '') +
         '</div></article>';
     }).join('');
     box.addEventListener('click', function (e) {

@@ -7,8 +7,8 @@ window.QCERA = {
   /* 五大实验技术服务平台；gallery 为宣传册中对应平台的配图 */
   platforms: [
     {
-      id: "bioinformatics", fig: true, img: "pdf_images/p2_12_1712x648.jpeg",
-      gallery: ["pdf_images/p2_11_894x608.jpeg", "pdf_images/p2_23_620x473.png"],
+      id: "bioinformatics", icon: "omics", img: "",
+      gallery: [],
       zh: { name: "生信平台", subtitle: "Bioinformatics Platform", desc: "按客户方案开展单细胞测序与空间多组学检测，并完成相应的数据分析。",
         tags: ["单细胞测序", "空间代谢组", "空间转录组", "空间蛋白组"] },
       en: { name: "Bioinformatics", subtitle: "Bioinformatics Platform", desc: "Single-cell sequencing and spatial multi-omics run to the client’s protocol, with the matching data analysis.",
@@ -25,10 +25,10 @@ window.QCERA = {
     {
       id: "mechanism", img: "pdf_images/p3_9_828x468.jpeg",
       gallery: ["pdf_images/p3_2_299x368.jpeg", "pdf_images/p3_5_382x321.jpeg", "pdf_images/p3_4_357x327.jpeg", "pdf_images/p3_3_222x170.jpeg", "pdf_images/p3_8_540x300.jpeg", "pdf_images/p3_6_280x242.jpeg", "pdf_images/p3_7_562x292.jpeg"],
-      zh: { name: "机制平台", subtitle: "Mechanism Research Platform", desc: "可按客户方案开展蛋白质翻译后修饰、程序性细胞死亡、肿瘤免疫微环境、类器官芯片等相关实验检测。",
-        tags: ["翻译后修饰", "乳酸化 / 棕榈酰化", "铁死亡 / 双硫死亡", "肿瘤免疫微环境", "类器官芯片", "相分离", "糖酵解", "细胞衰老"] },
-      en: { name: "Mechanism Research", subtitle: "Mechanism Research Platform", desc: "Assays run to the client’s protocol for post-translational modifications, programmed cell death, the tumor immune microenvironment and organoid-on-chip models.",
-        tags: ["PTM", "Lactylation / Palmitoylation", "Ferroptosis / Disulfidptosis", "Tumor Immune Microenvironment", "Organoid-on-Chip", "Phase Separation", "Glycolysis", "Cellular Senescence"] }
+      zh: { name: "机制平台", subtitle: "Mechanism Research Platform", desc: "按客户方案开展分子与细胞层面的检测实验，覆盖常用的蛋白、核酸、成像与代谢检测方法。",
+        tags: ["Western blot", "qPCR", "免疫荧光 IF", "流式细胞术", "免疫共沉淀 Co-IP", "质谱检测", "细胞能量代谢", "类器官培养"] },
+      en: { name: "Mechanism Research", subtitle: "Mechanism Research Platform", desc: "Molecular and cellular assays run to the client’s protocol, covering standard protein, nucleic-acid, imaging and metabolic methods.",
+        tags: ["Western blot", "qPCR", "Immunofluorescence (IF)", "Flow cytometry", "Co-IP", "Mass spectrometry", "Cellular energy metabolism", "Organoid culture"] }
     },
     {
       id: "animal", img: "pdf_images/p3_10_1612x1116.jpeg",
@@ -39,11 +39,11 @@ window.QCERA = {
         tags: ["Model Construction", "In Vivo Imaging", "MicroCT", "9.4T Small Animal MRI", "Animal Housing", "Tissue Sampling", "IHC / IF", "H&E Staining"] }
     },
     {
-      id: "materials", fig: true, img: "pdf_images/p4_11_1094x424.jpeg",
+      id: "materials", icon: "materials", img: "",
       gallery: ["pdf_images/p4_10_626x460.jpeg", "pdf_images/p4_25_384x400.jpeg", "pdf_images/p4_24_270x270.png"],
-      zh: { name: "材料平台", subtitle: "Biomaterials Platform", desc: "专注智能化材料设计、药物靶向递送与控制释放系统构建，覆盖纳米颗粒到水凝胶等多种递药体系。",
+      zh: { name: "材料平台", subtitle: "Biomaterials Platform", desc: "按客户方案开展纳米颗粒、水凝胶等递药材料的合成、表征与生物效应评价实验。",
         tags: ["纳米粒酶", "水凝胶", "细菌递送", "脂质纳米颗粒", "微流控合成", "靶向递药", "控制释放", "生物效应评价"] },
-      en: { name: "Biomaterials", subtitle: "Biomaterials Platform", desc: "Smart material design, targeted drug delivery, and controlled release systems spanning nanoparticles to hydrogels.",
+      en: { name: "Biomaterials", subtitle: "Biomaterials Platform", desc: "Synthesis, characterisation and bio-efficacy testing of delivery materials such as nanoparticles and hydrogels, run to the client’s protocol.",
         tags: ["Nanozymes", "Hydrogels", "Bacterial Delivery", "Lipid Nanoparticles", "Microfluidic Synthesis", "Targeted Delivery", "Controlled Release", "Bio-efficacy Evaluation"] }
     }
   ],
@@ -112,7 +112,6 @@ window.QCERA = {
         stats: [["1,221", "Demo Samples"], ["10,000+", "Full Scale"], ["500K", "Clinical Validation"], ["OCT/CT/MRI", "Core Modalities"]] }
     }
   ],
-  datasetPlatform: "https://ds-kb-lab.github.io/web-project/",
 
   /* 游戏分布页（/games/）：每个游戏一条，按顺序展示。
      play 是网页版所在文件夹（整个网页版导出放进去即可，正式版设置见 README）；
@@ -456,74 +455,5 @@ window.QCERA = {
       institutions: [
         ["大连理工大学附属中心医院", "Central Hospital of Dalian University of Technology"]
       ] }
-  ],
-
-  /* 科研团队合作单位；logo 位于 university_logos/。
-     dark: true 表示白色标志（在浅色底板上会转成深色显示）；
-     area: cn 中国（含港澳）· asia 亚洲其他 · eu 欧洲 · na 北美 */
-  universities: [
-    { logo: "stanford.png", zh: "斯坦福大学", en: "Stanford University", area: "na" },
-    { logo: "berkeley.png", zh: "加州大学伯克利分校", en: "UC Berkeley", area: "na" },
-    { logo: "yale.png", zh: "耶鲁大学", en: "Yale University", area: "na" },
-    { logo: "harvard.png", zh: "哈佛大学", en: "Harvard University", area: "na" },
-    { logo: "cmu.png", zh: "卡耐基梅隆大学", en: "Carnegie Mellon", area: "na" },
-    { logo: "max_planck.png", zh: "马克斯普朗克研究院", en: "Max Planck Institute", area: "eu" },
-    { logo: "tum.png", zh: "慕尼黑工业大学", en: "TU Munich", area: "eu" },
-    { logo: "eth_zurich.png", zh: "苏黎世联邦理工", en: "ETH Zurich", area: "eu" },
-    { logo: "pku.png", zh: "北京大学", en: "Peking University", area: "cn" },
-    { logo: "tsinghua.png", zh: "清华大学", en: "Tsinghua University", area: "cn" },
-    { logo: "fudan.png", zh: "复旦大学", en: "Fudan University", area: "cn" },
-    { logo: "sjtu.png", zh: "上海交通大学", en: "Shanghai Jiao Tong", area: "cn" },
-    { logo: "zju.png", zh: "浙江大学", en: "Zhejiang University", area: "cn" },
-    { logo: "cuhk.png", zh: "香港中文大学", en: "CUHK", area: "cn" },
-    { logo: "toronto.png", zh: "多伦多大学", en: "University of Toronto", area: "na" },
-    { logo: "snu.png", zh: "首尔国立大学", en: "Seoul National University", area: "asia" },
-    { logo: "kaist.png", zh: "韩国科学技术院", en: "KAIST", area: "asia" },
-    { logo: "hms.png", zh: "哈佛大学医学院", en: "Harvard Medical School", area: "na" },
-    { logo: "utrecht.svg", zh: "乌特勒支大学", en: "Utrecht University", area: "eu" },
-    { logo: "umcutrecht.svg", zh: "乌特勒支大学附属医院", en: "UMC Utrecht", area: "eu" },
-    { logo: "uva.png", zh: "阿姆斯特丹大学", en: "University of Amsterdam", area: "eu" },
-    { logo: "amsterdamumc.svg", zh: "阿姆斯特丹大学附属医院", en: "Amsterdam UMC", area: "eu" },
-    { logo: "nki.png", zh: "荷兰癌症研究所", en: "Netherlands Cancer Institute", area: "eu" },
-    { logo: "uzh.png", zh: "苏黎世大学", en: "University of Zurich", area: "eu" },
-    { logo: "usz.png", zh: "苏黎世大学附属医院", en: "University Hospital Zurich", area: "eu" },
-    { logo: "hku.svg", zh: "香港大学", en: "The University of Hong Kong", area: "cn" },
-    { logo: "mcgill.svg", zh: "麦吉尔大学", en: "McGill University", area: "na", dark: true },
-    { logo: "nankai.png", zh: "南开大学", en: "Nankai University", area: "cn" },
-    { logo: "xmu.png", zh: "厦门大学", en: "Xiamen University", area: "cn" },
-    { logo: "hust.png", zh: "华中科技大学", en: "Huazhong University of Science and Technology", area: "cn", dark: true },
-    { logo: "whu.png", zh: "武汉大学", en: "Wuhan University", area: "cn" },
-    { logo: "dlut.svg", zh: "大连理工大学", en: "Dalian University of Technology", area: "cn", dark: true },
-    { logo: "mpu.png", zh: "澳门理工大学", en: "Macao Polytechnic University", area: "cn" },
-    { logo: "ornl.svg", zh: "美国橡树岭国家实验室", en: "Oak Ridge National Laboratory", area: "na" },
-    { logo: "tongji.png", zh: "同济大学", en: "Tongji University", area: "cn", dark: true },
-    { logo: "buaa.png", zh: "北京航空航天大学", en: "Beihang University", area: "cn", dark: true },
-    { logo: "hit.png", zh: "哈尔滨工业大学", en: "Harbin Institute of Technology", area: "cn", dark: true },
-    { logo: "nju.png", zh: "南京大学", en: "Nanjing University", area: "cn" },
-    { logo: "bit.png", zh: "北京理工大学", en: "Beijing Institute of Technology", area: "cn", dark: true },
-    { logo: "um.png", zh: "马来亚大学", en: "Universiti Malaya", area: "asia" },
-    { logo: "washington.svg", zh: "华盛顿大学", en: "University of Washington", area: "na", dark: true },
-    { logo: "heidelberg.svg", zh: "海德堡大学", en: "Heidelberg University", area: "eu" },
-    { logo: "ntu.png", zh: "新加坡南洋理工大学", en: "Nanyang Technological University", area: "asia" },
-    { logo: "nus.svg", zh: "新加坡国立大学", en: "National University of Singapore", area: "asia" },
-    { logo: "bern.png", zh: "伯尔尼大学", en: "University of Bern", area: "eu" },
-    { logo: "scu.png", zh: "四川大学", en: "Sichuan University", area: "cn" },
-    { logo: "cornell.png", zh: "康奈尔大学", en: "Cornell University", area: "na" },
-    { logo: "hznu.png", zh: "杭州师范大学", en: "Hangzhou Normal University", area: "cn", dark: true },
-    { logo: "sdu.svg", zh: "山东大学", en: "Shandong University", area: "cn", dark: true },
-    { logo: "manchester.png", zh: "曼彻斯特大学", en: "The University of Manchester", area: "eu" },
-    { logo: "hkust.svg", zh: "香港科技大学", en: "The Hong Kong University of Science and Technology", area: "cn" },
-    { logo: "sia.png", zh: "沈阳自动化所", en: "Shenyang Institute of Automation, CAS", area: "cn" },
-    { logo: "ia.png", zh: "中科院自动化所", en: "Institute of Automation, CAS", area: "cn", dark: true },
-    { logo: "tju.png", zh: "天津大学", en: "Tianjin University", area: "cn", dark: true },
-    { logo: "cityu.svg", zh: "香港城市大学", en: "City University of Hong Kong", area: "cn" },
-    { logo: "kth.png", zh: "瑞典皇家理工学院", en: "KTH Royal Institute of Technology", area: "eu" },
-    { logo: "ki.svg", zh: "卡罗琳斯卡医学院", en: "Karolinska Institutet", area: "eu" },
-    { logo: "ubc.png", zh: "英属哥伦比亚大学", en: "The University of British Columbia", area: "na" },
-    { logo: "ustc.svg", zh: "中国科学技术大学", en: "University of Science and Technology of China", area: "cn", dark: true },
-    { logo: "whut.svg", zh: "武汉理工大学", en: "Wuhan University of Technology", area: "cn", dark: true },
-    { logo: "unimap.png", zh: "马来西亚玻璃市大学", en: "Universiti Malaysia Perlis", area: "asia" },
-    { logo: "buffalo.png", zh: "纽约州立大学布法罗分校", en: "University at Buffalo, SUNY", area: "na", dark: true },
-    { logo: "utsw.svg", zh: "德克萨斯大学西南医学中心", en: "UT Southwestern Medical Center", area: "na", dark: true }
   ]
 };
