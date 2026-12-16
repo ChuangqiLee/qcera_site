@@ -668,7 +668,8 @@ html[lang=en] .home-hero h1{font-size:clamp(40px,4.5vw,66px)}
 .ct-info dt{font:400 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
 .ct-info dd{margin-top:10px;font-size:15px;line-height:1.6;color:var(--ink)}
 .ct-info dd small{display:block;color:var(--muted);font-size:13px}
-.ct-topics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ct-topics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+@media (max-width:1100px){.ct-topics{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .ct-topic{display:flex;flex-direction:column;padding:24px;min-height:220px}
 .ct-topic .n{font:400 11px/1 var(--mono);letter-spacing:.14em;color:var(--dim)}
 .ct-topic h3{margin-top:auto;font-size:19px}
