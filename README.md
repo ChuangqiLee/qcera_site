@@ -16,25 +16,27 @@
 | `/devices/` | 医疗器械：首款产品 Neuroboost 磁跃智盒（产品影片、工作流程、硬件、验证结果） |
 | `/followup/` | 患者随访管理系统（规划总览图仍是根目录的 `follow-up.html`） |
 | `/hospitals/` | 合作医院地图与名单 |
+| `/partners/` | 合作高校与研究机构（2026-10-30 起暂时隐藏，见下） |
 | `/contact/` | 联系我们 |
 | `/games/` | 游戏分布：公司出品的游戏，可在网页上直接试玩 |
 | `/game/` | 跳转到 `/games/` |
 
 旧地址里的 `#about`、`#hospitals` 等锚点会自动跳到对应的新页面。
 
-合作单位页已下线：2026-12 起，合作单位名单（`data.js` 的 `universities`）、`university_logos/`、`assets/img/logos/`、`UPDATE-NOTES.md` 和 `hospital-name-mapping.json` 已从仓库删除，`/partners/` 显示 404。需要找回时可在 git 历史里取回。网站也不再链接外部的“数据集详情平台”。
+合作单位页目前暂时隐藏：网站上没有它的页面和入口，`/partners/` 显示 404。名单和 logo 仍保留在 `data.js` 的 `universities` 和 `university_logos/` 里。恢复方法：把页面生成脚本 `build.py`（备份在项目共享文件夹 `qcera-redesign/source/`）里的 `HIDE_PARTNERS` 改成 `False`，重新生成页面后提交，导航、页脚、首页和关于页的入口会一起回来。
 
 注意：2026-12 新增的医疗器械页 `/devices/`、导航里的“医疗器械”和各页编号（01–09）是直接改 HTML 加上的，备份的 `build.py` 里还没有。用旧的 `build.py` 重新生成页面前，要先把这些改动补进脚本，否则医疗器械页的入口会丢。
 
 ## 改内容
 
-- 平台、仪器、数据集和合作医院都在 `assets/js/data.js`，改这一个文件即可，各页面的数量统计会自动更新。
+- 平台、仪器、数据集、合作医院和合作单位都在 `assets/js/data.js`，改这一个文件即可，各页面的数量统计会自动更新。
 - 每条内容都有中文 `zh` 和英文 `en` 两份，请同步修改。页面上的固定文字在各页面 `index.html` 里，英文写在同一元素的 `data-en` 属性中。
+- 新增合作单位：把 logo 放进 `university_logos/`，再在 `data.js` 的 `universities` 里加一行。`assets/img/logos/` 里的同名 `.webp` 是压缩版，可以不加，缺少时会自动使用原图。
 - 新增合作医院：在 `data.js` 的 `cities` 里找到对应城市，把 `[中文名, 英文名]` 加进 `institutions`。新城市需要填写经纬度 `lng` / `lat`。
 
 ## 公司定位与用语
 
-官网以医疗器械与医学 AI 为主业（首推 Neuroboost），实验部分只写“按客户提供的实验方案开展实验、交付原始数据”。课题设计只在实验平台页的“服务范围”说明一次：由客户自行完成，公司不提供。不要再加回“一体化科研服务”“科研全流程”“从课题设计到成果转化”“硕博团队”“查重”、公共数据库挖掘等说法，也不要用论文里的配图当平台图片。没有实拍照片的平台（目前是生信平台）在 `data.js` 里写 `img: ""`、`icon: "omics"`，页面会显示线条图标。
+官网以医疗器械与医学 AI 为主业（首推 Neuroboost），实验部分只写“按客户提供的实验方案开展实验、交付原始数据”。课题设计只在实验平台页的“服务范围”说明一次：由客户自行完成，公司不提供。首页不出现“课题”。不要再加回“一体化科研服务”“科研全流程”“从课题设计到成果转化”“硕博团队”等说法。网站不再链接外部的“数据集详情平台”。
 
 ## 医疗器械
 
@@ -75,12 +77,13 @@ assets/js/site.js      页面渲染、中英切换、地图
 assets/js/fx.js        动效（光标、粒子、标题动画、首页双螺旋）
 assets/js/brand.js     logo 动效（开场动画、导航 logo、构造图、页脚、回到顶部）
 assets/fonts/          Geist 字体（本地托管，国内可正常访问）
-assets/img/            站点 logo、分享图（og.png）、游戏截图、Neuroboost 图片
+assets/img/            站点 logo、分享图、合作单位 logo 压缩版、游戏截图、Neuroboost 图片
 assets/video/          Neuroboost 产品影片与短视频
 devices/               医疗器械页
 assets/data/cn.svg     地图底图
 games/                 游戏网页版（每个游戏一个目录）
-pdf_images/            宣传册图片（仪器与实验室照片）
+pdf_images/            宣传册图片
+university_logos/      合作单位 logo 原图
 ```
 
 本地预览：在仓库上一级目录运行 `python3 -m http.server`，再打开 http://localhost:8000/qcera_web/ 。
