@@ -454,7 +454,7 @@ window.QCERA = {
       ] },
     { id: "unlocated", zh: "东北", en: "Northeast", region: "northeast", unlocated: true,
       institutions: [
-        ["大连理工大学附属医院", "Affiliated Hospital of Dalian University of Technology"]
+        ["大连理工大学附属中心医院", "Central Hospital of Dalian University of Technology"]
       ] }
   ],
 
